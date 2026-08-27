@@ -1,0 +1,31 @@
+class Personagem:
+    def __init__(self, nome, vida, vida_maxima, ataque):
+        self.nome = nome
+        self.vida = vida
+        self.vida_maxima = vida_maxima
+        self.ataque = ataque
+
+        self._recarga_habilidade = 0
+
+    def atacar(self, alvo):
+        dano = self.ataque
+        alvo.vida -= dano
+
+        if alvo.vida < 0:
+            alvo.vida = 0
+
+        print(f"{self.nome} atacou {alvo.nome} e causou {dano} de dano!")
+
+    def defender(self):
+        print(f"{self.nome} se defendeu!")
+
+    def habilidade_especial(self, alvo):
+        print(f"{self.nome} usou sua habilidade especial!")
+
+    def reduzir_recarga(self):
+        if self._recarga_habilidade > 0:
+            self._recarga_habilidade -= 1
+
+    def esta_vivo(self):
+        return self.vida > 0
+    
